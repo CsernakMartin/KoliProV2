@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page x:ConnectionId='1'
+    x:Class="KoliProV2.Views.Concierge.GuestBookPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:KoliProV2.ViewModels.Concierge"
+    xmlns:models="using:KoliProV2.Models"
+    d:DataContext="{d:DesignInstance Type=vm:GuestBookViewModel}"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Padding="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,20">
+            <AutoSuggestBox x:ConnectionId='6' PlaceholderText="Keresés vendég nevére..." 
+                            QueryIcon="Find" Width="300"
+                                                                                                                  
+                            VerticalAlignment="Center"/>
+
+            <CheckBox x:ConnectionId='7' Content="Csak a bent tartózkodók" 
+                                                                                
+                      VerticalAlignment="Center"
+                      Margin="10,0,10,0"/>
+
+            <Button x:ConnectionId='8'                                                        Style="{StaticResource AccentButtonStyle}">
+                <StackPanel Orientation="Horizontal">
+                    <SymbolIcon Symbol="Add" Margin="0,0,8,0"/>
+                    <TextBlock Text="Vendég Beléptetése"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:ConnectionId='9'                                             >
+                <StackPanel Orientation="Horizontal">
+                    <SymbolIcon Symbol="Refresh" Margin="0,0,8,0"/>
+                    <TextBlock Text="Frissítés"/>
+                </StackPanel>
+            </Button>
+
+            <ProgressRing x:ConnectionId='10'                                                      Width="20" Height="20" VerticalAlignment="Center"/>
+        </StackPanel>
+
+
+        <controls:DataGrid x:ConnectionId='2' x:Name="VisitsGrid"
+                           Grid.Row="1"
+                                                                                   
+                           AutoGenerateColumns="False"
+                           IsReadOnly="True"
+                           GridLinesVisibility="Horizontal"
+                           RowBackground="{ThemeResource LayerFillColorDefaultBrush}">
+
+            <controls:DataGrid.ContextFlyout>
+                <MenuFlyout>
+                    <MenuFlyoutItem x:ConnectionId='3' Text="Kijelentkeztetés (Távozás)" 
+                                                                                      
+                                                                                                    >
+                        <MenuFlyoutItem.Icon>
+                            <SymbolIcon Symbol="Forward"/>
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+
+                    <MenuFlyoutItem x:ConnectionId='4' Text="Visszajelentkeztetés" 
+                                                                                     
+                                                                                                    >
+                        <MenuFlyoutItem.Icon>
+                            <SymbolIcon Symbol="Back"/>
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+
+                    <MenuFlyoutSeparator />
+
+                    <MenuFlyoutItem x:ConnectionId='5' Text="Kitiltás / Engedélyezés" 
+                                                                                       
+                                                                                                    >
+                        <MenuFlyoutItem.Icon>
+                            <SymbolIcon Symbol="Cancel"/>
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                </MenuFlyout>
+            </controls:DataGrid.ContextFlyout>
+
+ 
+            <controls:DataGrid.Columns>
+                <controls:DataGridTextColumn Header="Vendég neve" Binding="{Binding Guest.FullName}" Width="4*"/>
+                <controls:DataGridTextColumn Header="Személyi sz." Binding="{Binding Guest.IdCardNumber}" Width="2*"/>
+                <controls:DataGridTextColumn Header="Vendéglátó" Binding="{Binding Host.FullName}" Width="4*"/>
+                <controls:DataGridTextColumn Header="Szobaszám" Binding="{Binding Host.RoomNumber}" Width="2*"/>
+                <controls:DataGridTextColumn Header="Érkezés" Binding="{Binding ArrivalTime}" Width="3*"/>
+                <controls:DataGridTextColumn Header="Távozás" Binding="{Binding DepartureTime}" Width="3*"/>
+                <controls:DataGridTextColumn Header="Portás" Binding="{Binding RecordedBy}" Width="3*"/>
+            </controls:DataGrid.Columns>
+        </controls:DataGrid>
+    </Grid>
+</Page>
+

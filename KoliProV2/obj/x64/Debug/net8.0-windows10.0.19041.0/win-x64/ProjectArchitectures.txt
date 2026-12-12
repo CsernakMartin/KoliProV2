@@ -1,0 +1,1 @@
+C:\Users\csern\source\repos\KoliProV2\KoliProV2\KoliProV2.csproj;x64

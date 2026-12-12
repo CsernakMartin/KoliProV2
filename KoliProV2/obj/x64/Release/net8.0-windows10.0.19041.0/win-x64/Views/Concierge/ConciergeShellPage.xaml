@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="KoliProV2.Views.Concierge.ConciergeShellPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <NavigationView x:ConnectionId='2' x:Name="ConciergeNavView" 
+                                                                   
+                        IsBackButtonVisible="Collapsed"
+                        IsSettingsVisible="False"
+                        PaneDisplayMode="LeftCompact"
+                        OpenPaneLength="250">
+
+            <NavigationView.PaneHeader>
+                <Grid Padding="12,12,12,12">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <SymbolIcon Symbol="Contact" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:ConnectionId='3' x:Name="UserNameText" 
+                                       Text="Bejelentkezve:" 
+                                       Style="{StaticResource CaptionTextBlockStyle}" 
+                                       Foreground="{ThemeResource SystemControlPageTextBaseMediumBrush}"/>
+                            <TextBlock x:ConnectionId='4' x:Name="CurrentUserName" 
+                                       Text="Portás Neve" 
+                                       FontWeight="SemiBold"
+                                       Style="{StaticResource BodyTextBlockStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </NavigationView.PaneHeader>
+
+            <NavigationView.MenuItems>
+                <NavigationViewItem Icon="Permissions" Content="Közösségi Kulcsok" Tag="keys" />
+
+                <NavigationViewItem Icon="Contact" Content="Vendégkönyv" Tag="guests" />
+
+                <NavigationViewItem Icon="Repair" Content="Hibabejelentések" Tag="maintenance" />
+
+                <NavigationViewItem Icon="CellPhone" Content="Elektronikai eszközök" Tag="devices" />
+            </NavigationView.MenuItems>
+
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem Icon="Setting" Content="Beállítások" Tag="settings" />
+                <NavigationViewItem Icon="Back" Content="Kijelentkezés" Tag="logout" />
+            </NavigationView.FooterMenuItems>
+
+            <Frame x:ConnectionId='5' x:Name="ContentFrame" Padding="20" />
+
+        </NavigationView>
+    </Grid>
+</Page>
+

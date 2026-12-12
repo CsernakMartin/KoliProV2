@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="KoliProV2.Views.Concierge.ElectronicDevicesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:KoliProV2.Models"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="Transparent">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Spacing="20" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal" Spacing="20">
+                <SymbolIcon Symbol="CellPhone" />
+                <TextBlock Text="Elektronikai eszközök nyilvántartása" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center"/>
+                <Button Content="Új eszköz regisztrálása" 
+                        Command="{x:Bind ViewModel.OpenAddDeviceDialogCommand}" 
+                        Style="{StaticResource AccentButtonStyle}" 
+                        VerticalAlignment="Center" 
+                        Margin="20,0,0,0"/>
+            </StackPanel>
+
+            <TextBox PlaceholderText="Keresés név, szobaszám, eszköz vagy márka alapján..." 
+                     Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                     Width="400" HorizontalAlignment="Left">
+                <TextBox.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <SymbolIcon Symbol="Find" />
+                        <TextBlock Text="Gyorskereső" />
+                    </StackPanel>
+                </TextBox.Header>
+            </TextBox>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" 
+                BorderThickness="1" CornerRadius="8" Padding="15">
+
+            <ListView ItemsSource="{x:Bind ViewModel.FilteredDevices, Mode=OneWay}" SelectionMode="None">
+                <ListView.Header>
+                    <Border BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Margin="0,0,0,10" Padding="10,5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0.8*"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="1.5*"/>
+                                <ColumnDefinition Width="1.5*"/>
+                                <ColumnDefinition Width="1.5*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="Szoba" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock Grid.Column="1" Text="Tulajdonos (Lakó)" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock Grid.Column="2" Text="Eszköz típusa" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock Grid.Column="3" Text="Márka" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock Grid.Column="4" Text="Szín" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock Grid.Column="5" Text="Regisztrálva" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        </Grid>
+                    </Border>
+                </ListView.Header>
+
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ElectronicDevice">
+                        <Grid Padding="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0.8*"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="1.5*"/>
+                                <ColumnDefinition Width="1.5*"/>
+                                <ColumnDefinition Width="1.5*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="{Binding Owner.RoomNumber}" FontWeight="Bold" Foreground="{ThemeResource SystemAccentColor}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Owner.FullName}" FontWeight="Medium"/>
+                            <TextBlock Grid.Column="2" Text="{x:Bind DeviceName}"/>
+                            <TextBlock Grid.Column="3" Text="{x:Bind Brand}"/>
+                            <TextBlock Grid.Column="4" Text="{x:Bind Color}"/>
+                            <TextBlock Grid.Column="5" Text="{x:Bind RegisteredAt.ToShortDateString()}" Foreground="Gray"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Border>
+
+        <ProgressRing Grid.Row="1" IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Width="50" Height="50" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Grid>
+</Page>

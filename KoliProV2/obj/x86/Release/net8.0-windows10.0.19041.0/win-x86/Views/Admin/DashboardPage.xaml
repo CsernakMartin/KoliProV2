@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page x:ConnectionId='1'
+    x:Class="KoliProV2.Views.Admin.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:KoliProV2.Models"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Padding="30" RowSpacing="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ========================================== -->
+        <!-- 1. FELSŐ RÉSZ: STATISZTIKAI KÁRTYÁK SORA   -->
+        <!-- ========================================== -->
+        <VariableSizedWrapGrid Orientation="Horizontal" ItemWidth="200" ItemHeight="100" HorizontalChildrenAlignment="Left">
+
+            <!-- Kártya 1: Nyitott hibák -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,15,15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <SymbolIcon Symbol="Repair" Foreground="DarkOrange" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Nyitott Hibák" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:ConnectionId='26'                                                        FontSize="28" FontWeight="Bold"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Kártya 2: Kiadott Termek -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,15,15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <SymbolIcon Symbol="Permissions" Foreground="DodgerBlue" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Kiadott Termek" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:ConnectionId='25'                                                         FontSize="28" FontWeight="Bold"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Kártya 3: Aktív Vendégek (Kattintható Gomb + Felugró Lista) -->
+            <Button Padding="0" Background="Transparent" BorderThickness="0" Margin="0,0,15,15">
+                <Button.Flyout>
+                    <Flyout Placement="Bottom">
+                        <StackPanel Width="320" MaxHeight="400">
+                            <TextBlock Text="Bent lévő Vendégek" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,5"/>
+                            <TextBlock Text="Kattints jobb gombbal a kiléptetéshez!" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,0,0,15"/>
+                            <ListView x:ConnectionId='18'                                                                SelectionMode="None">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate                               >
+                                        <Grid x:ConnectionId='20' Padding="10" Background="Transparent" CornerRadius="4">
+                                            <Grid.ContextFlyout>
+                                                <MenuFlyout>
+                                                    <MenuFlyoutItem x:ConnectionId='21' Text="Kijelentkeztetés (Távozás rögzítése)"                               >
+                                                        <MenuFlyoutItem.Icon>
+                                                            <SymbolIcon Symbol="Remove"/>
+                                                        </MenuFlyoutItem.Icon>
+                                                    </MenuFlyoutItem>
+                                                </MenuFlyout>
+                                            </Grid.ContextFlyout>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <SymbolIcon Symbol="Contact" Foreground="SeaGreen" Margin="0,0,15,0"/>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock x:ConnectionId='22'                                FontWeight="SemiBold"/>
+                                                <TextBlock x:ConnectionId='23'                             FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Width="200" Height="100">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <SymbolIcon Symbol="Contact" Foreground="SeaGreen" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Aktív Vendégek" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock x:ConnectionId='24'                                                          FontSize="28" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Button>
+
+            <!-- Kártya 4: Feketelistások (Kattintható Gomb + Felugró Lista) -->
+            <Button Padding="0" Background="Transparent" BorderThickness="0" Margin="0,0,15,15">
+                <Button.Flyout>
+                    <Flyout Placement="Bottom">
+                        <StackPanel Width="320" MaxHeight="400">
+                            <TextBlock Text="Kitiltott Személyek" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,5"/>
+                            <TextBlock Text="Kattints jobb gombbal a névre a feloldáshoz!" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,0,0,15"/>
+                            <ListView x:ConnectionId='11'                                                                SelectionMode="None">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate                          >
+                                        <Grid x:ConnectionId='13' Padding="10" Background="Transparent" CornerRadius="4">
+                                            <Grid.ContextFlyout>
+                                                <MenuFlyout>
+                                                    <MenuFlyoutItem x:ConnectionId='14' Text="Kitiltás visszavonása (Engedélyezés)"                            >
+                                                        <MenuFlyoutItem.Icon>
+                                                            <SymbolIcon Symbol="Accept"/>
+                                                        </MenuFlyoutItem.Icon>
+                                                    </MenuFlyoutItem>
+                                                </MenuFlyout>
+                                            </Grid.ContextFlyout>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <SymbolIcon Symbol="Cancel" Foreground="Firebrick" Margin="0,0,15,0"/>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock x:ConnectionId='15'                          FontWeight="SemiBold"/>
+                                                <TextBlock x:ConnectionId='16'                              FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="15" Width="200" Height="100">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <SymbolIcon Symbol="Cancel" Foreground="Firebrick" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Kitiltva" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock x:ConnectionId='17'                                                          FontSize="28" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Button>
+        </VariableSizedWrapGrid>
+
+        <!-- ========================================== -->
+        <!-- 2. ALSÓ RÉSZ: GYORSMŰVELETEK & MINI-NAPLÓ  -->
+        <!-- ========================================== -->
+        <Grid Grid.Row="1" ColumnSpacing="30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Bal Oszlop: Gyorsműveletek -->
+            <StackPanel Spacing="15">
+                <TextBlock Text="Gyorsműveletek" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,10"/>
+                <Button x:ConnectionId='8'                                                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="15" Background="{ThemeResource SystemControlBackgroundAccentBrush}" Foreground="White">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <SymbolIcon Symbol="Download" />
+                        <TextBlock Text="Havi Napló Exportálása (Excel)" />
+                    </StackPanel>
+                </Button>
+                <Button x:ConnectionId='9' HorizontalAlignment="Stretch" 
+                    HorizontalContentAlignment="Left" 
+                     Padding="15"
+                                                                            >
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <SymbolIcon Symbol="AddFriend" />
+                        <TextBlock Text="Új portás fiók létrehozása" />
+                    </StackPanel>
+                </Button>
+                <Button x:ConnectionId='10'                                                       Style="{StaticResource AccentButtonStyle}" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <SymbolIcon Symbol="Refresh" />
+                        <TextBlock Text="Oldal frissítése" />
+                    </StackPanel>
+                </Button>
+
+            </StackPanel>
+
+            <!-- Jobb Oszlop: Legutóbbi Események (Mini-Napló) -->
+            <Border Grid.Column="1" Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="8" Padding="20" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="15">
+                    <TextBlock Text="Legutóbbi Események" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <ListView x:ConnectionId='2'                                                                SelectionMode="None">
+                        <ListView.ItemTemplate>
+                            <DataTemplate                                       >
+                                <Grid x:ConnectionId='4' ColumnSpacing="15" Margin="0,8,0,8" Padding="10" CornerRadius="4" Background="{ThemeResource ControlFillColorTransparentBrush}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80" />
+                                        <ColumnDefinition Width="140" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:ConnectionId='5'                          FontWeight="SemiBold" Foreground="{ThemeResource SystemAccentColorLight2}" VerticalAlignment="Center"/>
+                                    <TextBlock x:ConnectionId='6' Grid.Column="1"                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:ConnectionId='7' Grid.Column="2"                             TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
+

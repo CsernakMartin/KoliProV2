@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page x:ConnectionId='1'
+    x:Class="KoliProV2.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        >
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="30" MaxWidth="800" HorizontalAlignment="Left">
+
+            <StackPanel Spacing="15">
+                <TextBlock Text="Megjelenés és Ergonómia" Style="{StaticResource SubtitleTextBlockStyle}"/>
+
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+                    <StackPanel Spacing="20">
+
+                        <RadioButtons x:ConnectionId='6' Header="Színtéma"                                                                                                            >
+                            <RadioButton Content="Rendszer alapértelmezett" />
+                            <RadioButton Content="Világos mód" />
+                            <RadioButton Content="Sötét mód" />
+                        </RadioButtons>
+
+                        <MenuFlyoutSeparator />
+
+                        <ToggleSwitch x:ConnectionId='7' x:Name="HighContrastToggle" 
+                                      Header="Akadálymentesítés (Látássérült mód)" 
+                                      OffContent="Kikapcsolva" OnContent="Magas kontraszt bekapcsolva" 
+                                                                          />
+
+                        <MenuFlyoutSeparator />
+
+                        <StackPanel>
+                            <TextBlock Text="Alapértelmezett betűméret" Margin="0,0,0,5"/>
+                            <Slider x:ConnectionId='9' Minimum="12" Maximum="20" StepFrequency="1" TickFrequency="2" TickPlacement="Outside" 
+                                                                                          Width="300" HorizontalAlignment="Left"/>
+                        </StackPanel>
+
+                        <ToggleSwitch x:ConnectionId='8' Header="Kompakt listanézet" 
+                                      OffContent="Normál térközök" OnContent="Sűrűbb megjelenítés" 
+                                                                                          />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Spacing="15">
+                <TextBlock Text="Biztonság és Működés" Style="{StaticResource SubtitleTextBlockStyle}"/>
+
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+                    <StackPanel Spacing="20">
+
+                        <ComboBox x:ConnectionId='4' Header="Automatikus kijelentkezés inaktivitás esetén" 
+                                                                                                  Width="250">
+                            <ComboBoxItem Content="Soha (Nem ajánlott)" />
+                            <ComboBoxItem Content="15 perc után" />
+                            <ComboBoxItem Content="30 perc után" />
+                            <ComboBoxItem Content="1 óra után" />
+                        </ComboBox>
+
+                        <MenuFlyoutSeparator />
+
+                        <ToggleSwitch x:ConnectionId='5' Header="Rendszer hangjelzések" 
+                                      OffContent="Néma mód" OnContent="Hiba esetén figyelmeztető hang lejátszása" 
+                                                                                              />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Spacing="15">
+                <TextBlock Text="Névjegy" Style="{StaticResource SubtitleTextBlockStyle}"/>
+
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                            <SymbolIcon Symbol="Setting"/>
+                            <TextBlock Text="KoliPro Rendszer" FontWeight="Bold" FontSize="18" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="Verzió:" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock x:ConnectionId='3'                                                   FontWeight="SemiBold"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="Fejlesztette:" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock x:ConnectionId='2'                                                      FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+

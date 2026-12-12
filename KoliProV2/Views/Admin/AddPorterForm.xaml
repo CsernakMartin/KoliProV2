@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="KoliProV2.Views.Admin.AddPorterForm"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:KoliProV2.Models"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel Spacing="15" Width="380">
+        <TextBlock Text="Rendszerben lévő portások:" FontWeight="SemiBold" FontSize="14"/>
+
+        <Border BorderThickness="1" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" CornerRadius="4" Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <ListView x:Name="PortersListView" Height="150" SelectionMode="None">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:User">
+                        <StackPanel Orientation="Horizontal" Padding="5,2">
+                            <SymbolIcon Symbol="Contact" Margin="0,0,10,0" Foreground="{ThemeResource SystemAccentColor}"/>
+                            <TextBlock Text="{x:Bind FullName}" FontWeight="Medium"/>
+                            <TextBlock Text=" - (" Foreground="Gray"/>
+                            <TextBlock Text="{x:Bind Username}" Foreground="Gray"/>
+                            <TextBlock Text=")" Foreground="Gray"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Border>
+
+        <MenuFlyoutSeparator Margin="0,5"/>
+
+        <TextBlock Text="Új portás regisztrálása:" FontWeight="SemiBold" FontSize="14"/>
+
+        <TextBox x:Name="UsernameTextBox" 
+                 Header="Felhasználónév (Bejelentkezéshez)" 
+                 PlaceholderText="pl. kovacs.janos" />
+
+        <PasswordBox x:Name="PasswordBox" 
+                     Header="Jelszó" 
+                     PlaceholderText="Adj meg egy ideiglenes jelszót..." />
+
+        <TextBox x:Name="FullNameTextBox" 
+                 Header="Portás teljes neve" 
+                 PlaceholderText="pl. Kovács János" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "KoliProV2 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "KoliProV2 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
